@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "titulo": "Casa Alto Padrão — Centro",
+    "tipo": "venda",
+    "preco": 980000,
+    "preco_label": "R$ 980 mil",
+    "bairro": "Centro",
+    "area": "210 m²",
+    "quartos": 3,
+    "vagas": 2,
+    "lng": -51.0875,
+    "lat": -29.5835
+  },
+  {
+    "id": 2,
+    "titulo": "Apartamento Vista Serra",
+    "tipo": "venda",
+    "preco": 540000,
+    "preco_label": "R$ 540 mil",
+    "bairro": "Bela Vista",
+    "area": "98 m²",
+    "quartos": 2,
+    "vagas": 1,
+    "lng": -51.0978,
+    "lat": -29.5788
+  },
+  {
+    "id": 3,
+    "titulo": "Pavilhão / Sala Comercial",
+    "tipo": "aluguel",
+    "preco": 4500,
+    "preco_label": "R$ 4.500/mês",
+    "bairro": "Industrial",
+    "area": "320 m²",
+    "quartos": 0,
+    "vagas": 4,
+    "lng": -51.0832,
+    "lat": -29.5872
+  },
+  {
+    "id": 4,
+    "titulo": "Casa com Pátio Amplo",
+    "tipo": "aluguel",
+    "preco": 2800,
+    "preco_label": "R$ 2.800/mês",
+    "bairro": "São Pedro",
+    "area": "135 m²",
+    "quartos": 3,
+    "vagas": 2,
+    "lng": -51.0805,
+    "lat": -29.5935
+  }
+]

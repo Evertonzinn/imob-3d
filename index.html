@@ -22,8 +22,27 @@
       <button id="btn-play" class="hud-btn primary" disabled>▶ Play</button>
       <button id="btn-repetir" class="hud-btn" disabled>↻ Repetir</button>
       <button id="btn-noite" class="hud-btn" disabled>🌙 Noite</button>
+      <button id="btn-tour" class="hud-btn" disabled>🎬 Tour</button>
+      <button id="btn-gravar" class="hud-btn" disabled>⏺ Gravar</button>
     </div>
   </div>
+  <div id="tour-legenda"></div>
+  <!-- Filtro de preço (canto superior direito) -->
+  <div id="filtro-preco-wrap">
+    <label for="filtro-preco">Preço:</label>
+    <select id="filtro-preco" disabled>
+      <option value="todos">Todos os valores</option>
+      <option value="ate-500">Até R$ 500 mil</option>
+      <option value="500-1000">R$ 500 mil a R$ 1 mi</option>
+      <option value="acima-1000">Acima de R$ 1 mi</option>
+    </select>
+  </div>
+
+  <!-- Etiquetas flutuantes sobre os prédios -->
+  <div id="imoveis-labels"></div>
+
+  <!-- Cartão de detalhes do imóvel -->
+  <div id="imovel-card"></div>
   <div id="canvas-container"></div>
 
   <script type="module" src="Js/app.js"></script>

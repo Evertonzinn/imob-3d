@@ -2,13 +2,21 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { carregarCidade } from './cidade.js';
 import { configurarCrescimento } from './crescimento.js';
-import { configurarNoite } from './noite.js'; // <--- NOVO
+import { configurarNoite } from './noite.js';
+import { configurarTour } from './tour.js';
+import { configurarImoveis } from './imoveis.js';
 
 const container = document.getElementById('canvas-container');
 const contadorEl = document.getElementById('contador-predios');
 const btnPlay = document.getElementById('btn-play');
 const btnRepetir = document.getElementById('btn-repetir');
-const btnNoite = document.getElementById('btn-noite'); // <--- NOVO
+const btnNoite = document.getElementById('btn-noite');
+const btnTour = document.getElementById('btn-tour');
+const btnGravar = document.getElementById('btn-gravar');
+const legendaEl = document.getElementById('tour-legenda');
+const labelsContainer = document.getElementById('imoveis-labels');
+const cardEl = document.getElementById('imovel-card');
+const filtroSelect = document.getElementById('filtro-preco');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xdbeafe);
@@ -49,11 +57,13 @@ sunLight.shadow.camera.bottom = -d;
 scene.add(sunLight);
 
 let crescimento = null;
-let noite = null; // <--- NOVO
+let noite = null;
+let tour = null;
+let imoveis = null;
 const clock = new THREE.Clock();
 
 carregarCidade(scene)
-  .then(({ predios, grupoRuas }) => {
+  .then(async ({ predios, grupoRuas, project }) => {
     btnRepetir.disabled = false;
     crescimento = configurarCrescimento({
       predios,
@@ -63,7 +73,6 @@ carregarCidade(scene)
       btnRepetir
     });
 
-    // <--- NOVO
     btnNoite.disabled = false;
     noite = configurarNoite({
       scene,
@@ -73,10 +82,33 @@ carregarCidade(scene)
       sunLight,
       btnNoite
     });
+
+    btnTour.disabled = false;
+    btnGravar.disabled = false;
+    tour = configurarTour({
+      camera,
+      controls,
+      renderer,
+      grupoRuas,
+      btnTour,
+      btnGravar,
+      legendaEl
+    });
+
+    filtroSelect.disabled = false;
+    imoveis = await configurarImoveis({
+      camera,
+      controls,
+      predios,
+      project,
+      labelsContainer,
+      cardEl,
+      filtroSelect
+    });
   })
   .catch((err) => {
     console.error(err);
-    contadorEl.textContent = 'Erro ao carregar GeoJSON';
+    contadorEl.textContent = 'Erro ao carregar dados';
   });
 
 window.addEventListener('resize', () => {
@@ -89,7 +121,9 @@ function animate() {
   requestAnimationFrame(animate);
   const delta = clock.getDelta();
   if (crescimento) crescimento.atualizar(delta);
-  if (noite) noite.atualizar(delta); // <--- NOVO
+  if (noite) noite.atualizar(delta);
+  if (tour) tour.atualizar(delta);
+  if (imoveis) imoveis.atualizar(delta);
   controls.update();
   renderer.render(scene, camera);
 }

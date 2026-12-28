@@ -82,3 +82,205 @@ body,
   color: #fde68a;
   border-color: #334155;
 }
+
+.hud-btn.gravando {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+#tour-legenda {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 10;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#tour-legenda.visivel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Filtro de preço */
+#filtro-preco-wrap {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#filtro-preco {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* Etiquetas flutuando sobre os prédios */
+#imoveis-labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  overflow: hidden;
+}
+
+.imovel-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  border: 2px solid #0f172a;
+  background: #facc15;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  will-change: transform;
+}
+
+.imovel-label:hover {
+  background: #fde047;
+}
+
+/* Cartão de detalhes do imóvel */
+#imovel-card {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 14;
+  width: 310px;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  color: #1e293b;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#imovel-card.visivel {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.imovel-card-fechar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.imovel-card-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #fef08a;
+  color: #854d0e;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.imovel-card-titulo {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+  padding-right: 20px;
+}
+
+.imovel-card-preco {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ca8a04;
+  margin-bottom: 10px;
+}
+
+.imovel-card-meta {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #334155;
+  margin-bottom: 10px;
+}
+
+.imovel-card-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+.imovel-card-btn {
+  width: 100%;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.imovel-card-btn:hover {
+  background: #1e293b;
+}
+
+.imovel-card-feedback {
+  display: none;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.imovel-card-feedback.visivel {
+  display: block;
+}

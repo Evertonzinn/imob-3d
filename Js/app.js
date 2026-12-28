@@ -5,6 +5,7 @@ import { configurarCrescimento } from './crescimento.js';
 import { configurarNoite } from './noite.js';
 import { configurarTour } from './tour.js';
 import { configurarImoveis } from './imoveis.js';
+import { criarPredioDaFoto } from './predio-destaque.js'; // <--- NOVO
 
 const container = document.getElementById('canvas-container');
 const contadorEl = document.getElementById('contador-predios');
@@ -63,7 +64,7 @@ let imoveis = null;
 const clock = new THREE.Clock();
 
 carregarCidade(scene)
-  .then(async ({ predios, grupoRuas, project }) => {
+  .then(async ({ predios, grupoRuas, project, getElevacao }) => { // <--- getElevacao adicionado aqui
     btnRepetir.disabled = false;
     crescimento = configurarCrescimento({
       predios,
@@ -105,6 +106,16 @@ carregarCidade(scene)
       cardEl,
       filtroSelect
     });
+
+    // <--- NOVO: Prédio 3D montado a partir da foto
+    const [px, py] = project([-51.0875, -29.5835]); // ajuste para o lng/lat exato do prédio
+    const pz = -py;
+    const baseY = getElevacao ? getElevacao(px, pz) : 0;
+
+    const predioReal = criarPredioDaFoto();
+    predioReal.position.set(px, baseY, pz);
+    predioReal.rotation.y = 0.35; // ajuste o ângulo para alinhar com a rua
+    scene.add(predioReal);
   })
   .catch((err) => {
     console.error(err);

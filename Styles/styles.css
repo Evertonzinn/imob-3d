@@ -76,3 +76,9 @@ body,
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+.hud-btn.active-noite {
+  background: #1e293b;
+  color: #fde68a;
+  border-color: #334155;
+}

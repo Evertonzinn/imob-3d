@@ -2,11 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { carregarCidade } from './cidade.js';
 import { configurarCrescimento } from './crescimento.js';
+import { configurarNoite } from './noite.js'; // <--- NOVO
 
 const container = document.getElementById('canvas-container');
 const contadorEl = document.getElementById('contador-predios');
 const btnPlay = document.getElementById('btn-play');
 const btnRepetir = document.getElementById('btn-repetir');
+const btnNoite = document.getElementById('btn-noite'); // <--- NOVO
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xdbeafe);
@@ -47,6 +49,7 @@ sunLight.shadow.camera.bottom = -d;
 scene.add(sunLight);
 
 let crescimento = null;
+let noite = null; // <--- NOVO
 const clock = new THREE.Clock();
 
 carregarCidade(scene)
@@ -58,6 +61,17 @@ carregarCidade(scene)
       contadorEl,
       btnPlay,
       btnRepetir
+    });
+
+    // <--- NOVO
+    btnNoite.disabled = false;
+    noite = configurarNoite({
+      scene,
+      predios,
+      grupoRuas,
+      hemiLight,
+      sunLight,
+      btnNoite
     });
   })
   .catch((err) => {
@@ -75,6 +89,7 @@ function animate() {
   requestAnimationFrame(animate);
   const delta = clock.getDelta();
   if (crescimento) crescimento.atualizar(delta);
+  if (noite) noite.atualizar(delta); // <--- NOVO
   controls.update();
   renderer.render(scene, camera);
 }

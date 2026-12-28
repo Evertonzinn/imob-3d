@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { carregarCidade } from './cidade.js';
+import { configurarCrescimento } from './crescimento.js';
 
 const container = document.getElementById('canvas-container');
 const contadorEl = document.getElementById('contador-predios');
+const btnPlay = document.getElementById('btn-play');
+const btnRepetir = document.getElementById('btn-repetir');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xdbeafe);
@@ -43,10 +46,19 @@ sunLight.shadow.camera.top = d;
 sunLight.shadow.camera.bottom = -d;
 scene.add(sunLight);
 
-// Carrega a cidade (Prompt 2/7)
+let crescimento = null;
+const clock = new THREE.Clock();
+
 carregarCidade(scene)
-  .then(({ totalPredios }) => {
-    contadorEl.textContent = `${totalPredios.toLocaleString('pt-BR')} prédios em 3D`;
+  .then(({ predios, grupoRuas }) => {
+    btnRepetir.disabled = false;
+    crescimento = configurarCrescimento({
+      predios,
+      grupoRuas,
+      contadorEl,
+      btnPlay,
+      btnRepetir
+    });
   })
   .catch((err) => {
     console.error(err);
@@ -61,6 +73,8 @@ window.addEventListener('resize', () => {
 
 function animate() {
   requestAnimationFrame(animate);
+  const delta = clock.getDelta();
+  if (crescimento) crescimento.atualizar(delta);
   controls.update();
   renderer.render(scene, camera);
 }

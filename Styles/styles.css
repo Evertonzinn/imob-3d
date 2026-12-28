@@ -35,3 +35,44 @@ body,
   border-radius: 10px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
 }
+#hud {
+  pointer-events: auto;
+}
+
+.hud-controles {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-btn {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.hud-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #f1f5f9;
+}
+
+.hud-btn.primary {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.hud-btn.primary:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+.hud-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
